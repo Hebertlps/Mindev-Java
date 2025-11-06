@@ -24,9 +24,14 @@ public class ConnectionFactory {
                 return connection;
             }
             Class.forName("oracle.jdbc.driver.OracleDriver");
-            String url = System.getenv("DB_URL");
-            String user = System.getenv("DB_USER");
-             String password = System.getenv("DB_PASSWORD");
+            //String url = System.getenv("DB_URL");
+            //String user = System.getenv("DB_USER");
+            //String password = System.getenv("DB_PASSWORD");
+
+            String url = "jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL";
+            String user = "rm562380";
+            String password = "040207";
+
             connection = DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             System.out.println("Erro de SQL: " + e.getMessage());
